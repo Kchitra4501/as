@@ -1,0 +1,116 @@
+import pandas as pd
+
+# Upload CSV file
+from google.colab import files
+uploaded = files.upload()
+
+# Import dataset
+bank = pd.read_csv("bank.csv")
+
+# Display first 5 records
+print("First 5 Records:")
+print(bank.head())
+
+# Display column names
+print("\nColumn Names:")
+print(bank.columns)
+
+
+# 1. Print job, marital and age of customers who have taken deposit
+result1 = bank[bank['deposit'] == 'yes'][['job', 'marital', 'age']]
+
+print("\n1. Customers Who Have Taken Deposit:")
+print(result1)
+
+
+# 2. Print balance of customers whose age is more than 60
+result2 = bank[bank['age'] > 60]['balance']
+
+print("\n2. Balance of Customers Above Age 60:")
+print(result2)
+
+
+# 3. Print job and age of customers who have taken loan
+# and balance between 50 and 100
+result3 = bank[
+    (bank['loan'] == 'yes') &
+    (bank['balance'] >= 50) &
+    (bank['balance'] <= 100)
+][['job', 'age']]
+
+print("\n3. Job and Age of Customers:")
+print(result3)
+
+
+# 4. Print loan, balance and default status
+# for selected job types
+result4 = bank[
+    bank['job'].isin(['blue-collar', 'management', 'retired'])
+][['loan', 'balance', 'default']]
+
+print("\n4. Loan, Balance and Default Status:")
+print(result4)
+
+
+# 5. Select job and balance in descending order
+result5 = bank.sort_values(
+    by='balance',
+    ascending=False
+)[['job', 'balance']]
+
+print("\n5. Job and Balance in Descending Order:")
+print(result5)
+
+
+# 6. Print average age according to job
+# for customers having balance more than 1000
+result6 = bank[bank['balance'] > 1000].groupby('job')['age'].mean()
+
+print("\n6. Average Age According to Job:")
+print(result6)
+
+
+# 7. Print distribution of people who have taken loans
+result7 = bank['loan'].value_counts()
+
+print("\n7. Loan Distribution:")
+print(result7)
+
+
+# 8. Print housing distribution for customers
+# who have taken loans
+result8 = bank[bank['loan'] == 'yes']['housing'].value_counts()
+
+print("\n8. Housing Distribution of Customers With Loans:")
+print(result8)
+
+
+# 9. Print marital status where average balance >= 1500
+avg_balance = bank.groupby('marital')['balance'].mean()
+
+result9 = avg_balance[avg_balance >= 1500]
+
+print("\n9. Marital Status With Average Balance >= 1500:")
+print(result9)
+
+
+# 10. Print job types having average age between 20 and 30
+avg_age = bank.groupby('job')['age'].mean()
+
+result10 = avg_age[
+    (avg_age >= 20) & (avg_age <= 30)
+]
+
+print("\n10. Job Types With Average Age Between 20 and 30:")
+print(result10)
+
+
+# 11. Print job type having maximum average balance
+avg_job_balance = bank.groupby('job')['balance'].mean()
+
+result11 = avg_job_balance[
+    avg_job_balance == avg_job_balance.max()
+]
+
+print("\n11. Job Type Having Maximum Average Balance:")
+print(result11)
