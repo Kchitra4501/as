@@ -1,0 +1,63 @@
+#List
+List1 = ['hello','good','morning'] 
+
+List1 = ['hello', 'good', 'morning']
+print(List1)
+
+#Repetition:
+print(List1 * 2)
+
+#Concatenation (+):
+List 2 = ['have', 'a','nice', 'day']
+print(List1 + List2)
+
+#Membership
+print('good' in List1)
+
+#Length
+print(len(List1))
+
+#Iteration
+for items in List1:
+print(items)
+
+# Operations
+ List1 = [15, 300, 2700, 821]
+ List2 = [12, 2]
+ List3 = [34, 567, 78]
+
+
+max(List1)
+min(List2)
+
+Tuple - List
+Tuple1 = ('a', 'b', 'c', 'd')
+List4 = list(Tuple1)
+print(type(List4))
+
+#built in functions
+num = [10,20,30]
+num.append(40)
+num.clear()
+num1 = num.copy()
+
+num2 = [1,2,4,5,3,5,3,4]
+num.count(4)
+
+num.extend
+num.index(1)
+
+num.extend(num2)
+print(num)
+
+list.index(obj):
+print(num.index(1))
+
+list.insert(index, obj)
+
+list.pop(obj())
+print(num)
+
+list.remove(obj)
+list.reverse()
+list.sort()
