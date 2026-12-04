@@ -1,0 +1,71 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from google.colab import files
+uploaded = files.upload()
+
+df = pd.read_csv("comcast_telecom.csv")
+
+print(df.head())
+
+df['Date'] = pd.to_datetime(df['Date'])
+df['Month'] = df['Date'].dt.to_period('M')
+
+monthly = df.groupby('Month').size()
+
+monthly.plot(kind='bar', title="Monthly Complaints")
+plt.show()
+
+print("\nComplaint Types and Status:")
+print(pd.crosstab(df['Customer Complaint'], df['Status']))
+
+print("\nTop 10 Complaints:")
+print(df['Customer Complaint'].value_counts().head(10))
+
+df['Customer Complaint'].value_counts().head(10).plot(kind='bar')
+plt.title("Top 10 Complaints")
+plt.show()
+
+df['New_Status'] = df['Status'].replace({
+    'Pending': 'Open',
+    'Solved': 'Closed'
+})
+
+print("\nNew Status:")
+print(df[['Status', 'New_Status']].head())
+
+
+# 5. State-wise stacked bar chart
+state = pd.crosstab(df['State'], df['New_Status'])
+
+state.plot(kind='bar', stacked=True, figsize=(12,5))
+plt.title("State-wise Complaint Status")
+plt.show()
+
+
+# 6. State with maximum complaints
+print("\nState with Maximum Complaints:")
+print(df['State'].value_counts().idxmax())
+
+
+# 7. State with highest unresolved complaints
+percentage = pd.crosstab(
+    df['State'], df['New_Status'], normalize='index'
+) * 100
+
+print("\nUnresolved Complaint Percentage:")
+print(percentage.sort_values('Open', ascending=False))
+
+print("\nHighest Unresolved State:")
+print(percentage['Open'].idxmax())
+
+
+# 8. Resolution percentage
+data = df[df['Received Via'].isin(['Internet', 'Customer Care Call'])]
+
+result = data.groupby('Received Via')['New_Status'].apply(
+    lambda x: (x == 'Closed').mean() * 100
+)
+
+print("\nResolution Percentage:")
+print(result)
