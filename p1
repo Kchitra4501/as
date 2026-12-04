@@ -1,0 +1,13 @@
+amount = float(input("Enter the shopping amount:"))
+
+if amount >= 5000:
+  discount = 50
+elif amount >= 2000:
+  discount = 25
+elif amount >= 500:
+  discount = 10
+discount_amt = amount * discount/100
+pay = amount - discount_amt
+
+print("Discount", discount, "%")
+print("Amount to pay:", pay)
