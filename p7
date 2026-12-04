@@ -1,0 +1,31 @@
+import scipy.stats as stats
+
+# Data from three different groups
+medication = [9, 10, 12, 13, 15]
+
+exercise = [0, 2, 3, 6, 8]
+
+diet = [4, 5, 8, 9, 12]
+
+# Performing ANOVA test to check differences between groups
+f_stat, p_value = stats.f_oneway(medication, exercise, diet)
+
+print(f"ANOVA Test Results")
+print(f"F-statistic: {f_stat:.3f}")
+print(f"P-value: {p_value:.4f}")
+
+# Performing Pairwise t-tests
+t1, p1 = stats.ttest_ind(medication, exercise, equal_var=False)
+
+t2, p2 = stats.ttest_ind(medication, diet, equal_var=False)
+
+t3, p3 = stats.ttest_ind(exercise, diet, equal_var=False)
+
+# Displaying pairwise test results
+print("\nPairwise T-test Results")
+
+print(f"Medication vs Exercise: t={t1:.3f}, p={p1:.4f}")
+
+print(f"Medication vs Diet:     t={t2:.3f}, p={p2:.4f}")
+
+print(f"Exercise vs Diet:       t={t3:.3f}, p={p3:.4f}")
