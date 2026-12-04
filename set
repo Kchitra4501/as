@@ -1,0 +1,15 @@
+#SET
+Set1 = {15, 12, 13, 14}
+Set2 = {13, 14, 15, 16}
+
+#Union
+print(Set1.union(Set2))
+
+#intersection
+print(Set1.insertsection(Set2))
+
+#Difference
+print(Set1.difference(Set2))
+
+#Symmetric difference
+print(Set1.symmetric_difference(Set2))
