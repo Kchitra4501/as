@@ -1,0 +1,132 @@
+# divisible by 2
+a = 100 
+if(a % 2 == 0) :  
+    print(a," is even number")
+else :
+    print(a," is odd number")
+
+#only if the number is even.
+
+num = int(input("Enter a number: "))
+
+if num % 2 == 0:
+    print("The number is even")
+
+#Breaking out of a loop
+
+count = 0
+
+l1 = [1,2,3,4,5,6,7,8]
+for x in l1:
+print("Hello World")
+count = count + 1
+if (count ==2):
+break
+print("I have existed the loop")
+
+# print first 2 even numbers from the list 
+
+number = [1,2,3,4,5,6,7,8]
+count = 0
+for num in number:
+  if(num % 2 == 0):
+    print(num)
+    count = count + 1
+  
+  if (count == 2):
+    break
+   
+# first 2 even numbers and last 2 odd numbers from the list "myl" 
+
+myl = [1,2,3,4,5,6,7,8]
+new_list = []
+count = 0
+
+for num in myl:
+  if num % 2 == 0:
+    new_list.append(num)
+    count = count + 1
+
+  if count == 4:
+    break
+
+#last 2 Odd number
+count = 0
+for num in reversed(myl):
+  if num % 2!=0:
+    new_list.append(num)
+    count = count + 1
+    if count ==2:
+      break
+
+print(new_list)
+
+#last 2 odd numbers
+myl = [1,2,3,4,5,6,7,8]
+odd=[]
+for i in myl:
+  if i%2==1:
+    odd.append(i)
+print(odd[-2:])
+
+print hello World 10 times
+# The While Loop
+count = 1
+while(count <=10) :
+    print("hello world")
+    count = count + 1 
+
+#print 5 hello world 
+count = 1
+while(count <=10):
+  print("Hello world")
+  count = count + 1
+
+  if count == 6:
+    break
+
+#print 1st 10 odd num
+
+count = 0
+num = 1
+
+while count < 10:
+  print(num)
+  num += 2
+  count += 1
+
+#Print sum of the 1st 50 natural numbers
+
+num = 1
+total =  0 
+
+while num <=50:
+total += num
+num += 1
+
+print("Sum of the 1st natural numbers is", total)
+
+Q.10 sum of the num from 555 to 1111
+num = 555
+total = 0
+
+while num <= 1111:
+  if num % 7 == 0:
+    total += num
+  num += 1
+print("Sum of number divisible ny 7", total)
+
+#sum and the square of num from 1 to 10
+
+num = 1
+total = 0
+
+while num <= 10:
+  total += num ** 2
+  num += 1
+
+print("Sum of number:", total)
+
+
+
+
