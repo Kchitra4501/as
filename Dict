@@ -1,0 +1,116 @@
+#Python Dictionary
+dict = {'Name': 'Student', 'Age': 27};
+dict1 = {
+'Name' : 'Student'
+'Age' : 27
+}
+
+#Length
+print(len(dict1))
+
+Str(dict):
+print(str(dict1))
+
+#Type variable
+print(type(dict1))
+
+dictionaries = {0:" Data",1: "GREAT", 2: "LEARNING",3:"Python",4:"Happy"}
+
+dict2 = {
+    0 : 'Data',
+    1 : 'Great',
+    2 : 'Learning',
+    3 : 'Python',
+    4 : 'Happy'
+}
+print(dict2)
+
+dict.clear():
+dict2.clear()
+print(dict2)
+
+dict2 = {
+    0 : 'Data',
+    1 : 'Great',
+    2 : 'Learning',
+    3 : 'Python',
+    4 : 'Happy'
+}
+d3 = dict2.copy()
+print(d3)
+
+dict.fromkeys():
+keys = ('Name', 'Age', 'City')
+person = dict.fromkeys(keys)
+print(person)
+
+dict.get(key, value)
+print(dict2.get(1))
+dict.items():
+print(dict2.items())
+
+dict.keys():
+print(dict2.keys())
+
+dict..setdefault():
+dict2.setdefaults(5, 'Excellent'))
+print(dict2)
+
+dict.update({5 : 'Normal'})
+
+dict.values()
+dict_values(['Data', 'Great', 'Learnig', 'Python', 'Happy', 'Normal'])
+
+#Conditional Statement
+#if statement 13 is greater than 25?
+x = 13
+y = 25
+if (x > y):
+  print("13 is greater than 25")
+
+#if else statement divisible by 25
+
+num = 150
+if (num % 25 == 0 ):
+  print("The number is divisible by 25")
+else:
+  print("The number is not divisible by 25")
+
+#'a = 154; b = 2451; c = 6054',
+#If...Elif...Else 
+
+a = 154
+b = 2451
+c = 6054
+if (a > b and a > c):
+  print("The greatest number is",a)
+elif(b > a and b > c):
+  print("The greatest number is",b)
+else:
+  print("The greatest number is",c)
+
+while Loop
+Write a code to print (1,10) using while loops
+i = 1
+while (i<=10):
+print(i)
+i = i + 1
+
+#For Loop: 
+name = "Python Programming"
+for c in name:
+print(c)
+
+#for(1,10) break at 3
+i = 1
+for i in range(1, 11, 1):
+  print(i)
+  if (i == 3):
+    break
+
+#for (1,10) after equal to 3 continue the loop
+i = 1
+for i in range(1, 11, 1):
+  if (i==3):
+    continue
+  print(i)
