@@ -1,0 +1,38 @@
+#tuple
+Tuple1 = ('a','b','c','d')
+Tuple2 = ('e','f','g','h')
+
+#Repetition
+print(Tuple1 * 2)
+
+#Concatenation (+):
+Tuple2 = ('e','f','g','h')
+print(Tuple1 + Tuple2 )
+
+#Membership
+print('a' in Tuple1)
+print('v' in Tuple1)
+
+#Length
+print(len(Tuplename))
+
+#Iteration
+for i in Tuplename:
+print(i)
+
+#tuple inbuilt functions ?
+
+ Tuple1 = (1,4,2,4,5,6,3,5,4,6,77,8,7,7,876,89,8765,4,5,1,876,9,3456,4234)
+ 
+ A. max(Tuple)
+ B. min(Tuple)
+ C. Tuple(seq)
+
+print(max(Tuple1))
+print(min(Tuple1))
+
+l1 = [1,2,3,4,5,6]
+t1 = tuple(l1)
+print(type(t1))
+
+
