@@ -1,0 +1,20 @@
+def find_range_indices(readings, low, high):
+    indices = []
+
+    for i in range(len(readings)):
+        if low <= readings[i] <= high:
+            indices.append(i)
+
+    if len(indices) == 0:
+        return (-1, -1)
+
+    return (indices[0], indices[-1])
+
+
+if __name__ == "__main__":
+    readings = [10, 25, 30, 5, 28, 40]
+    low = 20
+    high = 30
+
+    result = find_range_indices(readings, low, high)
+    print(result)
