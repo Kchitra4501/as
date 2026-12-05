@@ -1,0 +1,11 @@
+import pandas as pd
+
+data ={
+    "Emp Id": range(101, 106),
+    "Name": ["Amit", "Raj", "Neha", "Priya", "Ravi"],
+    "Salary": [25000, 35000, 20000, 35000, 30000],
+    "Designation" :["Manager", "HR", "IT", "Nerse", "Analyst"]
+}
+
+df_emp = pd.DataFrame(data)
+print(df_emp)
