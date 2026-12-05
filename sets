@@ -1,0 +1,6 @@
+A = {10, 15, 34, 89, 90} 
+B = {2, 4, 6, 10, 15, 30, 40, 90} 
+print("Union:", A | B) 
+print("Intersection:", A & B) 
+print("Difference:", A - B) 
+print("Symmetric Difference:", A ^ B) 
