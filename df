@@ -9,3 +9,7 @@ data ={
 
 df_emp = pd.DataFrame(data)
 print(df_emp)
+
+#calc salary
+#print salaary
+print(df_emp['Salary'].describe())
