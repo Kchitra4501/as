@@ -1,0 +1,15 @@
+import pandas as pd 
+df = pd.read_csv("comcast_telecom.csv") 
+df.columns = df.columns.str.strip() 
+print(df.shape) 
+numdf = df.select_dtypes(include="number") 
+catdf = df.select_dtypes(exclude="number") 
+print(df["Status"].value_counts()) 
+print(df[df["Received Via"] == "Internet"]) 
+print(df["State"].value_counts().idxmax()) 
+print(df[(df["City"] == "Atlanta") & 
+ (df["Received Via"] == "Customer Care Call")]) 
+df = df.drop(columns=["Ticket #"]) 
+print(pd.crosstab(df["Zip code"], df["Status"])) 
+print(df.columns) 
+print(df.iloc[:, 1:3])
